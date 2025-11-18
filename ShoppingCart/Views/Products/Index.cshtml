@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<h2>Products</h2>
+<a class="btn btn-success" href="/Products/Create">Add Product</a>
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Price</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/Products/Details/@product.Id">View</a>
+                    <a class="btn btn-warning btn-sm" href="/Products/Edit/@product.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Products/Delete/@product.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

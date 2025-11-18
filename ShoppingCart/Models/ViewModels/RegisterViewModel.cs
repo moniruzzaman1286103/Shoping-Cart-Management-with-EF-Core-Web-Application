@@ -1,0 +1,21 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ShoppingCart.Models.ViewModels
+{
+   public class RegisterViewModel
+   {
+      [Required]
+      [StringLength(50)]
+      public string Username { get; set; } = string.Empty;
+
+      [Required]
+      [DataType(DataType.Password)]
+      [StringLength(100, MinimumLength = 6)]
+      public string Password { get; set; } = string.Empty;
+
+      [Required]
+      [DataType(DataType.Password)]
+      [Compare("Password", ErrorMessage = "Passwords do not match")]
+      public string ConfirmPassword { get; set; } = string.Empty;
+   }
+}

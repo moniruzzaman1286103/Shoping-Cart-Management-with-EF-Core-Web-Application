@@ -1,0 +1,44 @@
+﻿@model List<CartItem>
+@{
+    ViewData["Title"] = "Checkout";
+    decimal total = Model.Sum(i => i.Quantity * i.Product!.Price);
+}
+<h2>Checkout</h2>
+@if (!Model.Any())
+{
+    <p>No items to checkout.</p>
+    <a href="/Products">Back to shopping</a>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Product!.Name</td>
+                    <td>@item.Product.Price.ToString("C")</td>
+                    <td>@item.Quantity</td>
+                    <td>@(item.Quantity * item.Product.Price).ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3">Grand Total</th>
+                <th>@total.ToString("C")</th>
+            </tr>
+        </tfoot>
+    </table>
+    <form method="post" asp-action="PlaceOrder">
+        <button type="submit" class="btn btn-primary">Confirm Order</button>
+    </form>
+}
